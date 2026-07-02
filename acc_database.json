@@ -1,0 +1,39 @@
+{
+    "users": [
+        {
+            "username": "SatrioXD",
+            "password": "Satrio12345"
+        }
+    ],
+    "records": [
+        {
+            "id": "P1",
+            "tipe": "penyakit",
+            "petani": "Budi",
+            "komoditas": "Cabai",
+            "penyakit": "Antranoksa"
+        },
+        {
+            "id": "P2",
+            "tipe": "penyakit",
+            "petani": "Sugeng",
+            "komoditas": "Padi",
+            "penyakit": "Daun kuning"
+        },
+        {
+            "id": "P3",
+            "tipe": "penyakit",
+            "petani": "Bambang",
+            "komoditas": "Tomat",
+            "penyakit": "Buah busuk"
+        },
+        {
+            "id": "C1",
+            "tipe": "cuaca",
+            "kabupaten": "Madiun",
+            "suhu": 33.0,
+            "angin": 6.0,
+            "waktu": "Siang"
+        }
+    ]
+}
