@@ -123,18 +123,26 @@ class AgroClimaCareApp:
         if self.current_frame:
             self.current_frame.destroy()
 
+    # --- DESAIN HALAMAN LOGIN & REGISTER ---
     def show_login_page(self):
         self.clear_frame()
+        # Mengatur agar frame utama mengisi seluruh layar
         self.current_frame = tk.Frame(self.root, bg="#E8F5E9")
-        self.current_frame.pack(expand=True)
-        tk.Label(self.current_frame, text="🌱 AgroClimaCare", font=("Helvetica", 26, "bold"), bg="#E8F5E9", fg="#2E7D32").pack(pady=20)
+        self.current_frame.pack(fill=tk.BOTH, expand=True)
+
+        # Frame bagian dalam untuk menempatkan form di tengah
+        inner = tk.Frame(self.current_frame, bg="#E8F5E9")
+        inner.pack(expand=True)
+
+        tk.Label(inner, text="🌱 AgroClimaCare", font=("Helvetica", 32, "bold"), bg="#E8F5E9", fg="#2E7D32").pack(pady=(0, 30))
         
-        tk.Label(self.current_frame, text="Username", bg="#E8F5E9").pack(pady=(10, 2))
-        ent_user = tk.Entry(self.current_frame, font=("Helvetica", 12), width=25)
-        ent_user.pack(pady=5)
-        tk.Label(self.current_frame, text="Password", bg="#E8F5E9").pack(pady=(5, 2))
-        ent_pass = tk.Entry(self.current_frame, show="*", font=("Helvetica", 12), width=25)
-        ent_pass.pack(pady=5)
+        tk.Label(inner, text="Username", font=("Helvetica", 11), bg="#E8F5E9", fg="#333333").pack(pady=(10, 2))
+        ent_user = tk.Entry(inner, font=("Helvetica", 12), width=30)
+        ent_user.pack(pady=5, ipady=3)
+        
+        tk.Label(inner, text="Password", font=("Helvetica", 11), bg="#E8F5E9", fg="#333333").pack(pady=(10, 2))
+        ent_pass = tk.Entry(inner, show="*", font=("Helvetica", 12), width=30)
+        ent_pass.pack(pady=5, ipady=3)
 
         def proses_login():
             for user in self.users:
@@ -142,30 +150,41 @@ class AgroClimaCareApp:
                     self.show_main_dashboard(); return
             messagebox.showerror("Error", "Username atau Password salah!")
 
-        tk.Button(self.current_frame, text="Login", bg="#4CAF50", fg="white", font=("Helvetica", 12, "bold"), command=proses_login, width=20, cursor="hand2").pack(pady=20)
-        tk.Button(self.current_frame, text="Register Akun", bg="#E8F5E9", fg="#2E7D32", borderwidth=0, command=self.show_register_page, cursor="hand2").pack()
+        tk.Button(inner, text="Login", bg="#4CAF50", fg="white", font=("Helvetica", 12, "bold"), command=proses_login, width=28, cursor="hand2").pack(pady=(30, 15), ipady=5)
+        tk.Button(inner, text="Belum punya akun? Register di sini", bg="#E8F5E9", fg="#2E7D32", font=("Helvetica", 10, "underline"), borderwidth=0, command=self.show_register_page, cursor="hand2").pack()
 
     def show_register_page(self):
         self.clear_frame()
+        # Mengatur agar frame utama mengisi seluruh layar
         self.current_frame = tk.Frame(self.root, bg="#E8F5E9")
-        self.current_frame.pack(expand=True)
-        tk.Label(self.current_frame, text="🌱 Register ACC", font=("Helvetica", 22, "bold"), bg="#E8F5E9", fg="#2E7D32").pack(pady=20)
+        self.current_frame.pack(fill=tk.BOTH, expand=True)
+
+        # Frame bagian dalam untuk menempatkan form di tengah
+        inner = tk.Frame(self.current_frame, bg="#E8F5E9")
+        inner.pack(expand=True)
+
+        tk.Label(inner, text="🌱 Register ACC", font=("Helvetica", 32, "bold"), bg="#E8F5E9", fg="#2E7D32").pack(pady=(0, 30))
         
-        tk.Label(self.current_frame, text="Username Baru", bg="#E8F5E9").pack(pady=(10, 2))
-        ent_user = tk.Entry(self.current_frame, font=("Helvetica", 12), width=25); ent_user.pack(pady=5)
+        tk.Label(inner, text="Username Baru", font=("Helvetica", 11), bg="#E8F5E9", fg="#333333").pack(pady=(10, 2))
+        ent_user = tk.Entry(inner, font=("Helvetica", 12), width=30)
+        ent_user.pack(pady=5, ipady=3)
         
-        tk.Label(self.current_frame, text="Password Baru", bg="#E8F5E9").pack(pady=(10, 2))
-        ent_pass = tk.Entry(self.current_frame, show="*", font=("Helvetica", 12), width=25); ent_pass.pack(pady=5)
+        tk.Label(inner, text="Password Baru", font=("Helvetica", 11), bg="#E8F5E9", fg="#333333").pack(pady=(10, 2))
+        ent_pass = tk.Entry(inner, show="*", font=("Helvetica", 12), width=30)
+        ent_pass.pack(pady=5, ipady=3)
 
         def proses_register():
             if ent_user.get() and ent_pass.get():
                 self.users.append(User(ent_user.get(), ent_pass.get())); self.simpan_data()
                 messagebox.showinfo("Sukses", "Registrasi berhasil!"); self.show_login_page()
+            else:
+                messagebox.showwarning("Peringatan", "Username dan Password tidak boleh kosong!")
 
-        tk.Button(self.current_frame, text="Register", bg="#2E7D32", fg="white", font=("Helvetica", 12, "bold"), command=proses_register, width=20, cursor="hand2").pack(pady=20)
-        tk.Button(self.current_frame, text="Kembali", bg="#E8F5E9", borderwidth=0, command=self.show_login_page, cursor="hand2").pack()
+        tk.Button(inner, text="Daftar Sekarang", bg="#2E7D32", fg="white", font=("Helvetica", 12, "bold"), command=proses_register, width=28, cursor="hand2").pack(pady=(30, 15), ipady=5)
+        tk.Button(inner, text="Kembali ke halaman Login", bg="#E8F5E9", fg="#555555", font=("Helvetica", 10, "underline"), borderwidth=0, command=self.show_login_page, cursor="hand2").pack()
 
-    # --- DESAIN NAVIGASI ---
+
+    # --- DESAIN NAVIGASI DASHBOARD ---
     def show_main_dashboard(self):
         self.clear_frame()
         self.current_frame = tk.Frame(self.root, bg="#F3F4F6")
@@ -305,17 +324,29 @@ class AgroClimaCareApp:
         colors_p = ['#4CAF50', '#81C784', '#A5D6A7', '#C8E6C9', '#E8F5E9']
         colors_k = ['#2196F3', '#64B5F6', '#90CAF9', '#BBDEFB', '#E3F2FD']
 
+        # Grafik 1: Grafik Penyakit
         ax1 = fig.add_subplot(221)
-        ax1.bar(list(c_peny.keys()), list(c_peny.values()), color='#4CAF50'); ax1.set_title("Grafik Penyakit", fontsize=10, fontweight='bold')
+        ax1.bar(list(c_peny.keys()), list(c_peny.values()), color='#4CAF50')
+        ax1.set_title("Grafik Penyakit", fontsize=10, fontweight='bold')
+        ax1.set_xticks(range(len(c_peny)))
+        ax1.set_xticklabels(list(c_peny.keys()), rotation=45, ha="right", fontsize=8) 
         
+        # Grafik 2: Persentase penyakit
         ax2 = fig.add_subplot(222)
-        ax2.pie(list(c_peny.values()), labels=list(c_peny.keys()), autopct='%1.1f%%', colors=colors_p, textprops={'fontsize': 8}); ax2.set_title("Persentase penyakit", fontsize=10, fontweight='bold')
+        ax2.pie(list(c_peny.values()), labels=list(c_peny.keys()), autopct='%1.1f%%', colors=colors_p, textprops={'fontsize': 8})
+        ax2.set_title("Persentase penyakit", fontsize=10, fontweight='bold')
 
+        # Grafik 3: Grafik Komoditas
         ax3 = fig.add_subplot(223)
-        ax3.bar(list(c_komo.keys()), list(c_komo.values()), color='#2196F3'); ax3.set_title("Grafik Komoditas", fontsize=10, fontweight='bold')
-        
+        ax3.bar(list(c_komo.keys()), list(c_komo.values()), color='#2196F3')
+        ax3.set_title("Grafik Komoditas", fontsize=10, fontweight='bold')
+        ax3.set_xticks(range(len(c_komo)))
+        ax3.set_xticklabels(list(c_komo.keys()), rotation=45, ha="right", fontsize=8) 
+
+        # Grafik 4: Persentase Komoditas
         ax4 = fig.add_subplot(224)
-        ax4.pie(list(c_komo.values()), labels=list(c_komo.keys()), autopct='%1.1f%%', colors=colors_k, textprops={'fontsize': 8}); ax4.set_title("Persentase Komoditas", fontsize=10, fontweight='bold')
+        ax4.pie(list(c_komo.values()), labels=list(c_komo.keys()), autopct='%1.1f%%', colors=colors_k, textprops={'fontsize': 8})
+        ax4.set_title("Persentase Komoditas", fontsize=10, fontweight='bold')
 
         fig.tight_layout(pad=3.0)
         canvas = FigureCanvasTkAgg(fig, master=parent_frame); canvas.draw(); canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)

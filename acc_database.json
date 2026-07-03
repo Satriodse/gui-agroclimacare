@@ -3,6 +3,10 @@
         {
             "username": "SatrioXD",
             "password": "Satrio12345"
+        },
+        {
+            "username": "yusuf",
+            "password": "12345678"
         }
     ],
     "records": [
@@ -28,12 +32,27 @@
             "penyakit": "Buah busuk"
         },
         {
+            "id": "P4",
+            "tipe": "penyakit",
+            "petani": "Parman",
+            "komoditas": "Jagung",
+            "penyakit": "Biji busuk"
+        },
+        {
             "id": "C1",
             "tipe": "cuaca",
             "kabupaten": "Madiun",
             "suhu": 33.0,
             "angin": 6.0,
             "waktu": "Siang"
+        },
+        {
+            "id": "C2",
+            "tipe": "cuaca",
+            "kabupaten": "Jombang",
+            "suhu": 32.0,
+            "angin": 8.0,
+            "waktu": "Sore"
         }
     ]
 }
