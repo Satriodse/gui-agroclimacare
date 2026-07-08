@@ -7,9 +7,7 @@ matplotlib.use("TkAgg")
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-# ==========================================
 # 1. MODEL DATA (OOP CONCEPTS)
-# ==========================================
 
 class User:
     def __init__(self, username, password):
@@ -74,9 +72,7 @@ class CuacaRecord(DataRecord):
             else:
                 return "Mendung"
 
-# ==========================================
 # 2. GUI & LIST OF OBJECT MANAGER
-# ==========================================
 
 class AgroClimaCareApp:
     def __init__(self, root):
